@@ -1,34 +1,89 @@
-<h2 class="mb-4 text-2xl font-bold">Ajouter un contact</h2>
+<h2 class="mb-6 text-2xl font-bold">Ajouter un contact</h2>
 
-<form class="flex max-w-90 flex-col gap-1" [formRoot]="contactForm">
-  <label for="first">Prénom</label>
-  <input id="first" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.first" />
-  <app-field-error [field]="contactForm.first" />
+<form
+  class="grid max-w-2xl grid-cols-1 gap-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2"
+  [formRoot]="contactForm"
+>
+  <div class="flex flex-col gap-1">
+    <label for="first" class="text-sm font-medium text-slate-600">Prénom</label>
+    <input
+      id="first"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.first"
+    />
+    <app-field-error [field]="contactForm.first" />
+  </div>
 
-  <label for="last">Nom</label>
-  <input id="last" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.last" />
-  <app-field-error [field]="contactForm.last" />
+  <div class="flex flex-col gap-1">
+    <label for="last" class="text-sm font-medium text-slate-600">Nom</label>
+    <input
+      id="last"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.last"
+    />
+    <app-field-error [field]="contactForm.last" />
+  </div>
 
-  <label for="gender">Genre</label>
-  <select id="gender" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.gender">
-    <option value="female">Femme</option>
-    <option value="male">Homme</option>
-  </select>
+  <div class="flex flex-col gap-1">
+    <label for="gender" class="text-sm font-medium text-slate-600">Genre</label>
+    <select
+      id="gender"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.gender"
+    >
+      <option value="female">Femme</option>
+      <option value="male">Homme</option>
+    </select>
+  </div>
 
-  <label for="age">Âge</label>
-  <input id="age" type="number" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.age" />
-  <app-field-error [field]="contactForm.age" />
+  <div class="flex flex-col gap-1">
+    <label for="age" class="text-sm font-medium text-slate-600">Âge</label>
+    <input
+      id="age"
+      type="number"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.age"
+    />
+    <app-field-error [field]="contactForm.age" />
+  </div>
 
-  <label for="email">Email</label>
-  <input id="email" type="email" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.email" />
-  <app-field-error [field]="contactForm.email" />
+  <div class="flex flex-col gap-1">
+    <label for="email" class="text-sm font-medium text-slate-600">Email</label>
+    <input
+      id="email"
+      type="email"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.email"
+    />
+    <app-field-error [field]="contactForm.email" />
+  </div>
 
-  <label for="phone">Téléphone (facultatif)</label>
-  <input id="phone" type="tel" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.phone" />
+  <div class="flex flex-col gap-1">
+    <label for="phone" class="text-sm font-medium text-slate-600"
+      >Téléphone <span class="text-slate-400">(facultatif)</span></label
+    >
+    <input
+      id="phone"
+      type="tel"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.phone"
+    />
+  </div>
 
-  <label for="city">Ville</label>
-  <input id="city" class="border border-gray-500 bg-white px-2 py-1" [formField]="contactForm.city" />
-  <app-field-error [field]="contactForm.city" />
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="city" class="text-sm font-medium text-slate-600">Ville</label>
+    <input
+      id="city"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/20"
+      [formField]="contactForm.city"
+    />
+    <app-field-error [field]="contactForm.city" />
+  </div>
 
-  <button type="submit" class="mt-4 cursor-pointer border border-gray-500 bg-gray-100 py-1">Ajouter</button>
+  <button
+    type="submit"
+    class="mt-2 cursor-pointer rounded-lg bg-[#1e3a5f] py-2.5 font-semibold text-white transition hover:bg-[#2c5282] sm:col-span-2"
+  >
+    Ajouter
+  </button>
 </form>

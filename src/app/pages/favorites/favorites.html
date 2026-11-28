@@ -1,11 +1,11 @@
-<h2 class="mb-4 text-2xl font-bold">Personnes favorites</h2>
+<h2 class="mb-6 text-2xl font-bold">Personnes favorites</h2>
 
 @if (peopleService.loading()) {
-  <p>Chargement de l'annuaire…</p>
+  <p class="text-center text-slate-500">Chargement de l'annuaire…</p>
 } @else if (peopleService.error(); as message) {
-  <p class="text-red-700">{{ message }}</p>
+  <p class="rounded-lg bg-red-50 p-4 text-red-700 ring-1 ring-red-200">{{ message }}</p>
 } @else {
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
     @for (person of favoritePeople(); track person.login.uuid) {
       <app-person-card
         [person]="person"
@@ -13,7 +13,7 @@
         (toggleFavorite)="favoritesService.toggle($event)"
       />
     } @empty {
-      <p>Aucun favori.</p>
+      <p class="col-span-full py-10 text-center text-slate-500">Aucun favori.</p>
     }
   </div>
 }
